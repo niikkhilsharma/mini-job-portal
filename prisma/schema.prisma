@@ -1,0 +1,26 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../lib/generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Job {
+  id           Int      @id @default(autoincrement())
+  title        String
+  companyName  String   @map("company_name")
+  companyImage String   @map("company_image")
+  location     String
+  jobType      String   @map("job_type")
+  experience   String
+  salary       String
+  description  String
+  postedAt     DateTime @map("posted_at") @db.Timestamptz(6)
+  applicants   Int
+
+  @@map("jobs")
+}
