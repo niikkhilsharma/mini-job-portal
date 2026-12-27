@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from "react";
+import { cn } from "cn";
 
 const variantClasses = {
   default: "bg-primary text-white hover:opacity-90",
@@ -10,8 +11,8 @@ const variantClasses = {
 
 const sizeClasses = {
   sm: "h-8 px-3 text-sm",
-  default: "h-9 px-4 text-sm",
-  lg: "h-10 px-6 text-base",
+  default: "h-9 px-3 text-sm",
+  lg: "h-10 px-3 text-base",
 } as const;
 
 export type ButtonVariant = keyof typeof variantClasses;
@@ -32,7 +33,12 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 ${variantClasses[variant]} ${sizeClasses[size]} ${className ?? ""}`}
+      className={cn(
+        "inline-flex items-center justify-center rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
+        variantClasses[variant],
+        sizeClasses[size],
+        className,
+      )}
       {...props}
     />
   );
